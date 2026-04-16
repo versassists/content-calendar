@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VersAssist Content Calendar - $18,500/Month Revenue Goal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+
+        .revenue-goal {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            padding: 10px 20px;
+            border-radius: 30px;
+            margin-top: 15px;
+            font-size: 1.1em;
+            font-weight: 600;
+        }
+
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e0e0e0;
+            overflow-x: auto;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            border-bottom: 3px solid transparent;
+            min-width: 200px;
+        }
+
+        .tab:hover {
+            background: #e9ecef;
+        }
+
+        .tab.active {
+            background: white;
+            border-bottom-color: #667eea;
+            color: #667eea;
+        }
+
+        .week-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .week-content.active {
+            display: block;
+            animation: fadeIn 0.4s;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .week-theme {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .week-theme h2 {
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .post-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .post-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .post-card.newsletter {
+            border-left-color: #f093fb;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 20%, white 20%);
+        }
+
+        .day-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .newsletter .day-badge {
+            background: #f093fb;
+        }
+
+        .post-card h3 {
+            color: #1e3c72;
+            margin-bottom: 10px;
+            font-size: 1.4em;
+        }
+
+        .post-type {
+            display: inline-block;
+            background: #e9ecef;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85em;
+            margin-bottom: 15px;
+            color: #495057;
+        }
+
+        .platforms {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+
+        .platform-badge {
+            background: #4a5568;
+            color: white;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8em;
+        }
+
+        .platform-badge.linkedin { background: #0077b5; }
+        .platform-badge.facebook { background: #1877f2; }
+        .platform-badge.instagram { background: #e1306c; }
+
+        .content-preview {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-size: 0.95em;
+            line-height: 1.6;
+        }
+
+        .content-preview ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+
+        .content-preview li {
+            margin-bottom: 5px;
+        }
+
+        .cta {
+            background: #10b981;
+            color: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            font-weight: 600;
+            margin-top: 15px;
+            display: inline-block;
+        }
+
+        .hook {
+            background: #fef3c7;
+            border-left: 3px solid #f59e0b;
+            padding: 10px 15px;
+            margin-top: 10px;
+            border-radius: 5px;
+            font-size: 0.9em;
+        }
+
+        .hook strong {
+            color: #f59e0b;
+        }
+
+        .metrics-section {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .metrics-section h3 {
+            color: #1e3c72;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .metric-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+
+        .metric-card .number {
+            font-size: 2em;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 5px;
+        }
+
+        .metric-card .label {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        footer {
+            background: #1e3c72;
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        footer h3 {
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            opacity: 0.9;
+            margin: 10px 0;
+        }
+
+        .implementation-steps {
+            background: #e0f2fe;
+            border-left: 4px solid #0284c7;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .implementation-steps h4 {
+            color: #0284c7;
+            margin-bottom: 15px;
+        }
+
+        .implementation-steps ol {
+            margin-left: 20px;
+        }
+
+        .implementation-steps li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 1.8em;
+            }
+
+            .week-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab {
+                border-bottom: 1px solid #e0e0e0;
+                border-left: 3px solid transparent;
+            }
+
+            .tab.active {
+                border-left-color: #667eea;
+                border-bottom-color: #e0e0e0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📅 VersAssist Content Calendar</h1>
+            <p>Strategic Content Plan for Revenue Generation</p>
+            <div class="revenue-goal">🎯 Goal: $18,500/Month | 3 Social Posts/Week + 1 Newsletter/Week</div>
+        </header>
+
+        <div class="tabs">
+            <div class="tab active" onclick="showWeek(1)">Week 1: ROI & Cost Savings</div>
+            <div class="tab" onclick="showWeek(2)">Week 2: Expertise Showcase</div>
+            <div class="tab" onclick="showWeek(3)">Week 3: Trust Building</div>
+            <div class="tab" onclick="showWeek(4)">Week 4: Conversion Push</div>
+        </div>
+
+        <!-- WEEK 1 -->
+        <div class="week-content active" id="week1">
+            <div class="week-theme">
+                <h2>Week 1: ROI & Cost Savings Theme</h2>
+                <p>Focus on demonstrating tangible financial value and time savings</p>
+            </div>
+
+            <div class="week-grid">
+                <!-- Monday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 MONDAY</div>
+                    <h3>Pain Point + Solution</h3>
+                    <div class="post-type">Carousel (5 slides)</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>Content:</strong>
+                        <ul>
+                            <li>Slide 1: "What's costing you more than a VA?"</li>
+                            <li>Slide 2: Missed opportunities = $X lost revenue</li>
+                            <li>Slide 3: Inefficient processes = wasted time</li>
+                            <li>Slide 4: Burnout from doing it all = poor decisions</li>
+                            <li>Slide 5: A skilled VA costs $15-25/hr. Missing growth opportunities costs you your future.</li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "Calculate your ROI → Book a consultation"</div>
+                    <div class="hook"><strong>Hook:</strong> Direct cost comparison</div>
+                </div>
+
+                <!-- Wednesday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 WEDNESDAY</div>
+                    <h3>Social Proof</h3>
+                    <div class="post-type">Video Testimonial / Case Study</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>Content:</strong>
+                        <ul>
+                            <li>"Client saved 20 hours/week by delegating to VersAssist"</li>
+                            <li>Show before/after: Overwhelmed → Focused on revenue activities</li>
+                            <li>Highlight: 3x revenue growth in 6 months</li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "Ready for similar results? Let's talk →"</div>
+                    <div class="hook"><strong>Hook:</strong> Real transformation story</div>
+                </div>
+
+                <!-- Friday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 FRIDAY</div>
+                    <h3>Value Bomb</h3>
+                    <div class="post-type">Educational Infographic</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>"5 Tasks You Should Delegate TODAY"</strong>
+                        <ul>
+                            <li>Email management (save 5hrs/week)</li>
+                            <li>Calendar scheduling (save 3hrs/week)</li>
+                            <li>Data entry (save 4hrs/week)</li>
+                            <li>Social media posting (save 3hrs/week)</li>
+                            <li>Customer follow-ups (save 5hrs/week)</li>
+                            <li><strong>Total: 20 hours/week back</strong></li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "Start delegating this week →"</div>
+                    <div class="hook"><strong>Hook:</strong> Immediate actionable value</div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="post-card newsletter">
+                <div class="day-badge">📧 NEWSLETTER - MONDAY 9 AM</div>
+                <h3>"The $10,000 Question: Are You Doing $15/Hour Work?"</h3>
+                <div class="content-preview">
+                    <strong>Structure:</strong>
+                    <ul>
+                        <li><strong>Hook:</strong> Most entrepreneurs lose $10K+/month doing tasks they could delegate for $15-25/hr</li>
+                        <li><strong>Problem:</strong> Time audit exercise - calculate what your hour is worth vs what you're doing</li>
+                        <li><strong>Solution:</strong> VersAssist's approach to strategic delegation</li>
+                        <li><strong>Case Study:</strong> Client who freed up 25 hrs/week, focused on sales, added $30K/month revenue</li>
+                        <li><strong>AI Growth Tip:</strong> Using AI tools + VA support for maximum leverage</li>
+                    </ul>
+                </div>
+                <div class="cta">📞 CTA: "Let's build your delegation strategy - Book your free 30-min consultation"</div>
+            </div>
+        </div>
+
+        <!-- WEEK 2 -->
+        <div class="week-content" id="week2">
+            <div class="week-theme">
+                <h2>Week 2: Expertise & Service Showcase</h2>
+                <p>Position VersAssist as the authority in virtual assistance and demonstrate unique value</p>
+            </div>
+
+            <div class="week-grid">
+                <!-- Monday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 MONDAY</div>
+                    <h3>Authority Building</h3>
+                    <div class="post-type">Text Post with Image</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>Content:</strong>
+                        <ul>
+                            <li>"3 years. 100+ businesses. One mission: Give you your time back."</li>
+                            <li>Share VersAssist's journey, expertise in time tracking, contractor management, automation</li>
+                            <li>Position as the experts in virtual assistance for scaling businesses</li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "Partner with proven experts →"</div>
+                    <div class="hook"><strong>Hook:</strong> Authority and track record</div>
+                </div>
+
+                <!-- Wednesday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 WEDNESDAY</div>
+                    <h3>Service Deep Dive</h3>
+                    <div class="post-type">Video or Carousel</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>"Beyond Basic VAs: The VersAssist Difference"</strong>
+                        <ul>
+                            <li>✅ Automated time tracking & invoicing</li>
+                            <li>✅ Contractor management systems</li>
+                            <li>✅ Custom dashboards</li>
+                            <li>✅ AI-powered workflows</li>
+                            <li>✅ Dedicated account support</li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "See how we're different → Book a demo"</div>
+                    <div class="hook"><strong>Hook:</strong> Differentiation from competitors</div>
+                </div>
+
+                <!-- Friday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 FRIDAY</div>
+                    <h3>Quick Wins</h3>
+                    <div class="post-type">Quick Tip Video (30-60 sec)</div>
+                    <div class="platforms">
+                        <span class="platform-badge instagram">Instagram Stories + Feed</span>
+                        <span class="platform-badge facebook">Facebook Stories</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>"Automate This Right Now 🚀"</strong>
+                        <ul>
+                            <li>Show one quick automation tip (e.g., email filters, canned responses, scheduling tools)</li>
+                            <li>"Now imagine having a dedicated VA implementing dozens of these for you"</li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "Let's automate your business →"</div>
+                    <div class="hook"><strong>Hook:</strong> Immediate practical value</div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="post-card newsletter">
+                <div class="day-badge">📧 NEWSLETTER - MONDAY 9 AM</div>
+                <h3>"How We Built a System That Saves Our Clients 20+ Hours Every Week"</h3>
+                <div class="content-preview">
+                    <strong>Structure:</strong>
+                    <ul>
+                        <li><strong>Hook:</strong> Behind the scenes of VersAssist's methodology</li>
+                        <li><strong>Framework:</strong> Our 4-step delegation system
+                            <ul style="margin-left: 20px; margin-top: 5px;">
+                                <li>1. Audit (what's draining your time)</li>
+                                <li>2. Match (right VA for your needs)</li>
+                                <li>3. Systematize (create SOPs and automation)</li>
+                                <li>4. Scale (optimize and expand)</li>
+                            </ul>
+                        </li>
+                        <li><strong>Proof:</strong> 3 mini case studies showing different industries</li>
+                        <li><strong>AI Growth Tip:</strong> Combining AI + human expertise for 10x efficiency</li>
+                    </ul>
+                </div>
+                <div class="cta">📞 CTA: "Let's audit your time - Free consultation this week only"</div>
+            </div>
+        </div>
+
+        <!-- WEEK 3 -->
+        <div class="week-content" id="week3">
+            <div class="week-theme">
+                <h2>Week 3: Objection Handling & Trust Building</h2>
+                <p>Address common concerns and build credibility through transparency</p>
+            </div>
+
+            <div class="week-grid">
+                <!-- Monday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 MONDAY</div>
+                    <h3>Overcome Objection</h3>
+                    <div class="post-type">Text + Graphic</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>"I don't have time to train a VA"</strong>
+                        <p>We hear this weekly. Here's the truth:</p>
+                        <ul>
+                            <li>Week 1: 3 hours training</li>
+                            <li>Week 2-4: 1 hour/week refinement</li>
+                            <li>Month 2+: 20 hours/week saved FOREVER</li>
+                            <li><strong>Include ROI Timeline graphic</strong></li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "We make onboarding seamless →"</div>
+                    <div class="hook"><strong>Hook:</strong> Address #1 objection directly</div>
+                </div>
+
+                <!-- Wednesday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 WEDNESDAY</div>
+                    <h3>Behind the Scenes</h3>
+                    <div class="post-type">BTS Video or Photo</div>
+                    <div class="platforms">
+                        <span class="platform-badge instagram">Instagram</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>Content:</strong>
+                        <ul>
+                            <li>Meet our VAs</li>
+                            <li>Show the team, the culture, the care</li>
+                            <li>"You're not just hiring a VA. You're gaining a dedicated team member who cares about your success."</li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "Meet your future team member →"</div>
+                    <div class="hook"><strong>Hook:</strong> Humanize the service</div>
+                </div>
+
+                <!-- Friday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 FRIDAY</div>
+                    <h3>Urgency Creator</h3>
+                    <div class="post-type">Statistical Graphic</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>"Every week you wait costs you:"</strong>
+                        <ul>
+                            <li>20 hours of your time = $X,XXX in opportunity cost</li>
+                            <li>Delayed projects = missed revenue</li>
+                            <li>Increased stress = poor decisions</li>
+                            <li>"The best time to hire was last year. The second best time is today."</li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "Stop losing time and money →"</div>
+                    <div class="hook"><strong>Hook:</strong> FOMO and urgency</div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="post-card newsletter">
+                <div class="day-badge">📧 NEWSLETTER - MONDAY 9 AM</div>
+                <h3>"The Truth About Hiring a Virtual Assistant (What No One Tells You)"</h3>
+                <div class="content-preview">
+                    <strong>Structure:</strong>
+                    <ul>
+                        <li><strong>Hook:</strong> Myths vs. Reality about VAs</li>
+                        <li><strong>Myth-busting:</strong>
+                            <ul style="margin-left: 20px; margin-top: 5px;">
+                                <li>"VAs are just for basic tasks" → Our VAs manage complex projects</li>
+                                <li>"It takes too long to train" → We have proven onboarding systems</li>
+                                <li>"I'll lose control" → You gain visibility through our dashboards</li>
+                                <li>"It's too expensive" → ROI calculation showing it's too expensive NOT to hire</li>
+                            </ul>
+                        </li>
+                        <li><strong>Trust-building:</strong> Our vetting process, training, quality control</li>
+                        <li><strong>AI Growth Tip:</strong> How AI is making VAs 3x more effective</li>
+                    </ul>
+                </div>
+                <div class="cta">📞 CTA: "Let's debunk your concerns personally - Book a call"</div>
+            </div>
+        </div>
+
+        <!-- WEEK 4 -->
+        <div class="week-content" id="week4">
+            <div class="week-theme">
+                <h2>Week 4: Results & Conversion Push</h2>
+                <p>Drive urgency and conversions with proof, scarcity, and strong CTAs</p>
+            </div>
+
+            <div class="week-grid">
+                <!-- Monday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 MONDAY</div>
+                    <h3>Results Focus</h3>
+                    <div class="post-type">Before/After Graphic</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>Client Transformation:</strong>
+                        <p><strong>Before VersAssist:</strong></p>
+                        <ul>
+                            <li>Working 70 hrs/week</li>
+                            <li>Drowning in admin</li>
+                            <li>Revenue: $8K/month</li>
+                        </ul>
+                        <p><strong>After VersAssist (3 months):</strong></p>
+                        <ul>
+                            <li>Working 40 hrs/week on growth</li>
+                            <li>Systems running smoothly</li>
+                            <li>Revenue: $22K/month</li>
+                        </ul>
+                        <p>"What will your transformation look like?"</p>
+                    </div>
+                    <div class="cta">📞 CTA: "Start your transformation →"</div>
+                    <div class="hook"><strong>Hook:</strong> Tangible results</div>
+                </div>
+
+                <!-- Wednesday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 WEDNESDAY</div>
+                    <h3>Limited Offer</h3>
+                    <div class="post-type">Promotional Graphic</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>Content:</strong>
+                        <ul>
+                            <li>"We only take X new clients per month"</li>
+                            <li>"May spots filling up - 3 remaining"</li>
+                            <li>Why? We ensure quality, proper onboarding, and results for every client</li>
+                            <li>"Don't miss your chance to transform Q2"</li>
+                        </ul>
+                    </div>
+                    <div class="cta">📞 CTA: "Secure your spot now →"</div>
+                    <div class="hook"><strong>Hook:</strong> Scarcity and exclusivity</div>
+                </div>
+
+                <!-- Friday Post -->
+                <div class="post-card">
+                    <div class="day-badge">📌 FRIDAY</div>
+                    <h3>Community Engagement</h3>
+                    <div class="post-type">Question Post / Poll</div>
+                    <div class="platforms">
+                        <span class="platform-badge linkedin">LinkedIn</span>
+                        <span class="platform-badge facebook">Facebook</span>
+                        <span class="platform-badge instagram">Instagram</span>
+                    </div>
+                    <div class="content-preview">
+                        <strong>"Quick poll: What's the #1 task draining your energy right now?"</strong>
+                        <ul>
+                            <li>📧 Email management</li>
+                            <li>📅 Scheduling</li>
+                            <li>📊 Data entry</li>
+                            <li>💬 Customer service</li>
+                            <li>🔄 Other</li>
+                        </ul>
+                        <p>Engage with comments, offer specific solutions</p>
+                        <p>"Whatever it is, we can take it off your plate"</p>
+                    </div>
+                    <div class="cta">📞 CTA: Soft CTA in comments</div>
+                    <div class="hook"><strong>Hook:</strong> Engagement and algorithm boost</div>
+                </div>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="post-card newsletter">
+                <div class="day-badge">📧 NEWSLETTER - MONDAY 9 AM</div>
+                <h3>"Your 30-Day Challenge: Delegate or Stay Overwhelmed?"</h3>
+                <div class="content-preview">
+                    <strong>Structure:</strong>
+                    <ul>
+                        <li><strong>Hook:</strong> Direct challenge to the reader</li>
+                        <li><strong>The Reality Check:</strong> If nothing changes, where will you be in 30 days? 90 days? 1 year?</li>
+                        <li><strong>The Alternative:</strong> 30 days from now with VersAssist: Systems running, time freed up, focus on growth</li>
+                        <li><strong>Your Next Step:</strong> Detailed breakdown of what happens when you book</li>
+                        <li><strong>Urgency:</strong> Limited availability for May</li>
+                        <li><strong>AI Growth Tip:</strong> Using AI for goal-setting and tracking</li>
+                    </ul>
+                </div>
+                <div class="cta">📞 CTA: "Accept the challenge - Book your consultation now"</div>
+            </div>
+        </div>
+
+        <!-- Metrics Section -->
+        <div class="week-content active" id="week1">
+            <div class="metrics-section">
+                <h3>📊 Success Metrics & Revenue Goals</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="number">$18,500</div>
+                        <div class="label">Monthly Revenue Goal</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">5-6</div>
+                        <div class="label">Calendly Bookings/Week</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">8-12</div>
+                        <div class="label">Active Clients Needed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">30-40%</div>
+                        <div class="label">Booking→Client Rate</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">3-5%</div>
+                        <div class="label">Target Engagement</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">25-30%</div>
+                        <div class="label">Newsletter Open Rate</div>
+                    </div>
+                </div>
+
+                <div class="implementation-steps">
+                    <h4>🚀 Implementation Checklist</h4>
+                    <ol>
+                        <li>Create content batches: Design graphics/videos for 2 weeks ahead</li>
+                        <li>Schedule posts: Use Meta Business Suite, Buffer, or Hootsuite</li>
+                        <li>Set up tracking: UTM parameters on all Calendly links</li>
+                        <li>Monitor daily: Respond to comments/DMs within 2 hours</li>
+                        <li>Weekly review: Analyze what's working, double down</li>
+                        <li>Monthly optimization: Adjust based on conversion data</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+
+        <!-- Duplicate metrics for other weeks -->
+        <div class="week-content" id="week2">
+            <div class="metrics-section">
+                <h3>📊 Success Metrics & Revenue Goals</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="number">$18,500</div>
+                        <div class="label">Monthly Revenue Goal</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">5-6</div>
+                        <div class="label">Calendly Bookings/Week</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">8-12</div>
+                        <div class="label">Active Clients Needed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">30-40%</div>
+                        <div class="label">Booking→Client Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="week-content" id="week3">
+            <div class="metrics-section">
+                <h3>📊 Success Metrics & Revenue Goals</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="number">$18,500</div>
+                        <div class="label">Monthly Revenue Goal</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">5-6</div>
+                        <div class="label">Calendly Bookings/Week</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">8-12</div>
+                        <div class="label">Active Clients Needed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">30-40%</div>
+                        <div class="label">Booking→Client Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="week-content" id="week4">
+            <div class="metrics-section">
+                <h3>📊 Success Metrics & Revenue Goals</h3>
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="number">$18,500</div>
+                        <div class="label">Monthly Revenue Goal</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">5-6</div>
+                        <div class="label">Calendly Bookings/Week</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">8-12</div>
+                        <div class="label">Active Clients Needed</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="number">30-40%</div>
+                        <div class="label">Booking→Client Rate</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <h3>📌 Remember: Revenue-Focused Content</h3>
+            <p>Every piece of content should either educate, build trust, or drive action.</p>
+            <p>The goal isn't just engagement—it's converting followers into $18,500/month in revenue.</p>
+            <p style="margin-top: 20px; font-size: 0.9em; opacity: 0.8;">
+                Use VersAssist logo v2 | All CTAs link to: https://calendly.com/versassist/30min
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        function showWeek(weekNum) {
+            // Hide all week contents
+            const allWeeks = document.querySelectorAll('.week-content');
+            allWeeks.forEach(week => week.classList.remove('active'));
+
+            // Remove active class from all tabs
+            const allTabs = document.querySelectorAll('.tab');
+            allTabs.forEach(tab => tab.classList.remove('active'));
+
+            // Show selected week
+            document.getElementById('week' + weekNum).classList.add('active');
+
+            // Activate selected tab
+            allTabs[weekNum - 1].classList.add('active');
+
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
