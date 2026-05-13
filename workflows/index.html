@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Team Workflows · VersAssist</title>
+    <link rel="stylesheet" href="_shared.css">
+    <style>
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 22px;
+            margin-top: 10px;
+        }
+        .wf-card {
+            display: block;
+            background: white;
+            border-radius: 16px;
+            padding: 26px;
+            text-decoration: none;
+            color: inherit;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            border-top: 5px solid #667eea;
+            transition: transform .25s, box-shadow .25s;
+        }
+        .wf-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.14);
+        }
+        .wf-card .num {
+            font-size: 0.85em;
+            color: #667eea;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+        }
+        .wf-card h3 {
+            color: #1e3c72;
+            margin: 6px 0 10px;
+            font-size: 1.35em;
+        }
+        .wf-card p {
+            color: #555;
+            line-height: 1.55;
+            font-size: 0.95em;
+        }
+        .wf-card .for {
+            margin-top: 14px;
+            font-size: 0.85em;
+            color: #6b21a8;
+            font-weight: 600;
+        }
+        .wf-card.c2 { border-top-color: #f093fb; }
+        .wf-card.c3 { border-top-color: #10b981; }
+        .wf-card.c4 { border-top-color: #f59e0b; }
+        .wf-card.c2 .num { color: #b9379a; }
+        .wf-card.c3 .num { color: #10b981; }
+        .wf-card.c4 .num { color: #b45309; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="eyebrow">For the VersAssist team</div>
+            <h1>🗂 Team Workflows</h1>
+            <p>Single-page playbooks for the four repeating processes that power the content calendar &amp; the $18,500/month goal. Open, follow, ship.</p>
+            <div class="meta-row">
+                <span class="meta-chip">📅 Pairs with the Content Calendar</span>
+                <span class="meta-chip">🖨 Print-friendly</span>
+                <span class="meta-chip">🔗 Share the link</span>
+            </div>
+        </header>
+
+        <main>
+            <a class="back-link" href="../index.html">← Back to the Content Calendar</a>
+
+            <div class="card-grid">
+                <a class="wf-card" href="content-creation.html">
+                    <div class="num">WORKFLOW 01</div>
+                    <h3>🎨 Content Creation</h3>
+                    <p>From weekly theme to finished post/newsletter. Covers hook, copy, design, review, and handoff. Batched every 2 weeks.</p>
+                    <div class="for">For: Strategist · Copywriter · Designer</div>
+                </a>
+
+                <a class="wf-card c2" href="client-onboarding.html">
+                    <div class="num">WORKFLOW 02</div>
+                    <h3>🤝 Client Onboarding &amp; Sales</h3>
+                    <p>Calendly booking → discovery → proposal → 4-step delegation system (Audit · Match · Systematize · Scale).</p>
+                    <div class="for">For: Sales lead · Ops lead · Account manager</div>
+                </a>
+
+                <a class="wf-card c3" href="social-posting.html">
+                    <div class="num">WORKFLOW 03</div>
+                    <h3>📣 Social Posting &amp; Scheduling</h3>
+                    <p>UTM tagging, per-platform formatting, scheduling cadence (Mon/Wed/Fri + Monday newsletter), publish-day monitoring.</p>
+                    <div class="for">For: Scheduler · Community manager</div>
+                </a>
+
+                <a class="wf-card c4" href="internal-ops.html">
+                    <div class="num">WORKFLOW 04</div>
+                    <h3>⚙️ Internal Ops</h3>
+                    <p>Daily / weekly / monthly heartbeat: reporting, QA, handoffs between roles, and the KPIs that say "we're on track".</p>
+                    <div class="for">For: Ops lead · Founder</div>
+                </a>
+            </div>
+
+            <div class="callout info" style="margin-top: 30px;">
+                <strong>How to use this with the team:</strong>
+                Bookmark or print the one that matches your role. The workflows reference the same hooks, themes, and CTAs as the content calendar, so updates flow both ways — if a step changes here, update <code>index.html</code> too.
+            </div>
+        </main>
+
+        <footer>VersAssist · Team Workflows · Pairs with the Content Calendar</footer>
+    </div>
+</body>
+</html>

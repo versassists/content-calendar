@@ -1,0 +1,249 @@
+/* Shared styles for VersAssist team workflow infographics */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+    color: #333;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    overflow: hidden;
+}
+
+header {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+    color: white;
+    padding: 40px;
+    text-align: center;
+}
+
+header .eyebrow {
+    font-size: 0.95em;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    opacity: 0.85;
+    margin-bottom: 10px;
+}
+
+header h1 {
+    font-size: 2.4em;
+    margin-bottom: 12px;
+    font-weight: 700;
+}
+
+header p {
+    font-size: 1.1em;
+    opacity: 0.95;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.meta-row {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.meta-chip {
+    background: rgba(255,255,255,0.18);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 0.9em;
+    font-weight: 600;
+}
+
+main { padding: 40px; }
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: #667eea;
+    text-decoration: none;
+    font-weight: 600;
+}
+.back-link:hover { text-decoration: underline; }
+
+/* Step flow */
+.flow {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    counter-reset: step;
+}
+
+.step {
+    display: grid;
+    grid-template-columns: 70px 1fr;
+    gap: 20px;
+    background: white;
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    border-left: 5px solid #667eea;
+    position: relative;
+}
+
+.step::before {
+    counter-increment: step;
+    content: counter(step);
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1.4em;
+    box-shadow: 0 4px 10px rgba(102,126,234,0.4);
+}
+
+.step h3 {
+    color: #1e3c72;
+    font-size: 1.25em;
+    margin-bottom: 8px;
+}
+
+.step .role-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 14px;
+    font-size: 0.78em;
+    font-weight: 600;
+}
+.tag.role { background: #ede9fe; color: #5b21b6; }
+.tag.tool { background: #dbeafe; color: #1e40af; }
+.tag.time { background: #dcfce7; color: #166534; }
+.tag.output { background: #fef3c7; color: #92400e; }
+
+.step ul {
+    margin-left: 18px;
+    line-height: 1.65;
+}
+
+.step ul li { margin-bottom: 4px; }
+
+.connector {
+    text-align: center;
+    color: #667eea;
+    font-size: 1.6em;
+    line-height: 1;
+}
+
+/* Lanes (parallel steps) */
+.lanes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 18px;
+    margin: 20px 0;
+}
+
+.lane {
+    background: #f8f9fa;
+    border-radius: 12px;
+    padding: 20px;
+    border-top: 4px solid #667eea;
+}
+
+.lane h4 {
+    color: #1e3c72;
+    margin-bottom: 10px;
+    font-size: 1.05em;
+}
+
+.lane ul { margin-left: 18px; line-height: 1.6; font-size: 0.95em; }
+
+/* Callouts */
+.callout {
+    background: #fef3c7;
+    border-left: 4px solid #f59e0b;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin: 20px 0;
+}
+
+.callout.success {
+    background: #dcfce7;
+    border-color: #16a34a;
+}
+
+.callout.info {
+    background: #e0f2fe;
+    border-color: #0284c7;
+}
+
+.callout strong { display: block; margin-bottom: 4px; }
+
+/* Section heads inside main */
+.section-head {
+    margin: 30px 0 16px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid #e0e0e0;
+    color: #1e3c72;
+    font-size: 1.4em;
+}
+
+/* KPIs */
+.kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 16px 0;
+}
+.kpi {
+    background: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 18px;
+    text-align: center;
+}
+.kpi .num {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #667eea;
+}
+.kpi .lbl {
+    color: #6c757d;
+    font-size: 0.85em;
+    margin-top: 4px;
+}
+
+footer {
+    background: #1e3c72;
+    color: white;
+    padding: 24px;
+    text-align: center;
+    font-size: 0.9em;
+}
+
+@media (max-width: 640px) {
+    header h1 { font-size: 1.6em; }
+    main { padding: 24px; }
+    .step { grid-template-columns: 1fr; }
+    .step::before { margin-bottom: 8px; }
+}
+
+@media print {
+    body { background: white; padding: 0; }
+    .container { box-shadow: none; }
+    .step { break-inside: avoid; }
+    .back-link { display: none; }
+}
